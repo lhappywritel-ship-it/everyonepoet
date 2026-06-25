@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>모두 시인 - 감각 시 창작소</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Nanum Pen Script & Gowun Dodum) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Gowun Dodum', sans-serif;
+            background-color: #f7f9fc;
+        }
+        .font-poem {
+            font-family: 'Nanum Pen Script', cursive;
+        }
+        /* 귀여운 푸딩/젤리 같은 애니메이션 */
+        .bounce-hover:hover {
+            transform: scale(1.03);
+            transition: transform 0.2s ease-in-out;
+        }
+        /* 스크롤바 디자인 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 8px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 8px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-amber-50/50 min-h-screen text-slate-800 flex flex-col justify-between">
+
+    <!-- 헤더 -->
+    <header class="bg-white border-b border-amber-100 shadow-sm sticky top-0 z-50">
+        <div class="max-w-3xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-2 cursor-pointer" onclick="resetApp()">
+                <div class="bg-amber-400 p-2 rounded-full text-white shadow-sm">
+                    <i data-lucide="pencil-line" class="w-6 h-6"></i>
+                </div>
+                <span class="text-xl font-bold text-amber-600 tracking-tight">모두 시인</span>
+            </div>
+            <div class="text-xs bg-amber-100 text-amber-800 px-3 py-1.5 rounded-full font-semibold">
+                초등 4학년 국어 📝
+            </div>
+        </div>
+    </header>
+
+    <!-- 메인 콘텐츠 영역 -->
+    <main class="flex-grow max-w-3xl w-full mx-auto px-4 py-6 md:py-10">
+        <div class="bg-white rounded-3xl shadow-xl border-4 border-amber-200 p-6 md:p-8 relative overflow-hidden">
+            <!-- 배경 데코레이션 스티커 느낌 -->
+            <div class="absolute top-2 right-4 text-amber-200 select-none pointer-events-none opacity-40">
+                <i data-lucide="sparkles" class="w-12 h-12"></i>
+            </div>
+
+            <!-- [STEP 0] 대문 페이지 (인트로) -->
+            <div id="step-0" class="step-container">
+                <div class="text-center py-12 flex flex-col items-center justify-center">
+                    <div class="bg-amber-100 p-6 rounded-full text-amber-600 mb-6 shadow-md bounce-hover">
+                        <i data-lucide="book-open" class="w-20 h-20"></i>
+                    </div>
+                    <h1 class="text-4xl md:text-5xl font-extrabold text-slate-800 mb-4 tracking-tight">시 쓰기 도우미</h1>
+                    <p class="text-lg md:text-xl text-slate-600 mb-10 font-medium">차근차근 같이 시를 써 봅시다 ✍️✨</p>
+                    <button onclick="goToStep(1)" class="bg-amber-500 hover:bg-amber-600 text-white font-bold text-xl px-14 py-4 rounded-2xl shadow-lg transition-all duration-300 transform hover:scale-105 flex items-center gap-2">
+                        시작하기 <i data-lucide="play" class="w-5 h-5 fill-current"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- [STEP 1] 주제 선택 페이지 -->
+            <div id="step-1" class="step-container hidden">
+                <div class="text-center mb-8">
+                    <span class="bg-amber-100 text-amber-700 text-sm px-3 py-1 rounded-full font-bold">1단계: 무엇을 쓸까요?</span>
+                    <h2 class="text-2xl md:text-3xl font-extrabold mt-3 text-slate-800">시로 쓰고 싶은 경험을 골라보세요!</h2>
+                    <p class="text-slate-500 text-sm mt-2">머릿속에 가장 생생하게 떠오르는 경험이 있다면 선택해보세요.</p>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
+                    <!-- 오래 달리기 -->
+                    <button onclick="selectTopic('오래 달리기', '🏃‍♂️')" class="topic-btn border-2 border-slate-100 hover:border-amber-400 hover:bg-amber-50/50 p-5 rounded-2xl flex flex-col items-center gap-3 transition-all bounce-hover bg-white shadow-sm">
+                        <span class="text-4xl">🏃‍♂️</span>
+                        <span class="font-bold text-lg text-slate-700">오래 달리기</span>
+                    </button>
+                    <!-- 채소 키우기 -->
+                    <button onclick="selectTopic('채소 키우기', '🌱')" class="topic-btn border-2 border-slate-100 hover:border-amber-400 hover:bg-amber-50/50 p-5 rounded-2xl flex flex-col items-center gap-3 transition-all bounce-hover bg-white shadow-sm">
+                        <span class="text-4xl">🌱</span>
+                        <span class="font-bold text-lg text-slate-700">채소 키우기</span>
+                    </button>
+                    <!-- 여름 바다 -->
+                    <button onclick="selectTopic('여름 바다', '🏖️')" class="topic-btn border-2 border-slate-100 hover:border-amber-400 hover:bg-amber-50/50 p-5 rounded-2xl flex flex-col items-center gap-3 transition-all bounce-hover bg-white shadow-sm">
+                        <span class="text-4xl">🏖️</span>
+                        <span class="font-bold text-lg text-slate-700">여름 바다</span>
+                    </button>
+                    <!-- 떡볶이 -->
+                    <button onclick="selectTopic('떡볶이', '🍲')" class="topic-btn border-2 border-slate-100 hover:border-amber-400 hover:bg-amber-50/50 p-4 rounded-2xl flex flex-col items-center gap-2 transition-all bounce-hover bg-white shadow-sm">
+                        <!-- 초록 점박이 분식 그릇에 담긴 떡볶이 일러스트 SVG -->
+                        <svg viewBox="0 0 100 100" class="w-14 h-14">
+                            <!-- 그릇 바깥 그림자 -->
+                            <ellipse cx="50" cy="67" rx="36" ry="14" fill="#e2e8f0" />
+                            <!-- 초록 멜라민 그릇 -->
+                            <ellipse cx="50" cy="65" rx="34" ry="12" fill="#047857" />
+                            <!-- 그릇 안쪽 하이라이트 -->
+                            <ellipse cx="50" cy="63" rx="31" ry="9" fill="#065f46" />
+                            <!-- 분식 그릇 흰색 점 박이들 -->
+                            <circle cx="28" cy="64" r="1.5" fill="#ffffff" opacity="0.8" />
+                            <circle cx="38" cy="61" r="1.2" fill="#ffffff" opacity="0.8" />
+                            <circle cx="50" cy="66" r="1.5" fill="#ffffff" opacity="0.8" />
+                            <circle cx="62" cy="60" r="1" fill="#ffffff" opacity="0.8" />
+                            <circle cx="70" cy="63" r="1.5" fill="#ffffff" opacity="0.8" />
+                            <circle cx="45" cy="59" r="1" fill="#ffffff" opacity="0.8" />
+                            <circle cx="56" cy="62" r="1.2" fill="#ffffff" opacity="0.8" />
+                            <!-- 빨간 떡볶이 떡 1 -->
+                            <rect x="30" y="42" width="12" height="28" rx="5" transform="rotate(-30 36 56)" fill="#ef4444" stroke="#dc2626" stroke-width="1.5" />
+                            <!-- 빨간 떡볶이 떡 2 -->
+                            <rect x="42" y="38" width="12" height="28" rx="5" transform="rotate(15 48 52)" fill="#f87171" stroke="#dc2626" stroke-width="1.5" />
+                            <!-- 빨간 떡볶이 떡 3 -->
+                            <rect x="54" y="44" width="12" height="28" rx="5" transform="rotate(45 60 58)" fill="#dc2626" stroke="#b91c1c" stroke-width="1.5" />
+                            <!-- 삼각 대파 토핑 -->
+                            <polygon points="44,48 50,42 54,49" fill="#10b981" />
+                            <polygon points="34,54 39,50 41,56" fill="#34d399" />
+                            <!-- 고소한 깨 토핑 -->
+                            <ellipse cx="34" cy="51" rx="1" ry="1.5" fill="#fef08a" transform="rotate(20 34 51)" />
+                            <ellipse cx="46" cy="45" rx="1" ry="1.5" fill="#fef08a" transform="rotate(-15 46 45)" />
+                            <ellipse cx="58" cy="49" rx="1" ry="1.5" fill="#fef08a" transform="rotate(40 58 49)" />
+                            <ellipse cx="64" cy="56" rx="1" ry="1.5" fill="#fef08a" transform="rotate(-30 64 56)" />
+                        </svg>
+                        <span class="font-bold text-lg text-slate-700">떡볶이</span>
+                    </button>
+                    <!-- 비 오는 날 -->
+                    <button onclick="selectTopic('비 오는 날', '☔')" class="topic-btn border-2 border-slate-100 hover:border-amber-400 hover:bg-amber-50/50 p-5 rounded-2xl flex flex-col items-center gap-3 transition-all bounce-hover bg-white shadow-sm">
+                        <span class="text-4xl">☔</span>
+                        <span class="font-bold text-lg text-slate-700">비 오는 날</span>
+                    </button>
+                    <!-- 싸움 이야기 -->
+                    <button onclick="selectTopic('친구와 싸운 일', '⚡')" class="topic-btn border-2 border-slate-100 hover:border-amber-400 hover:bg-amber-50/50 p-5 rounded-2xl flex flex-col items-center gap-3 transition-all bounce-hover bg-white shadow-sm">
+                        <span class="text-4xl">⚡</span>
+                        <span class="font-bold text-lg text-slate-700">싸움 이야기</span>
+                    </button>
+                </div>
+
+                <!-- 직접 입력하기 -->
+                <div class="border-2 border-dashed border-amber-200 rounded-2xl p-5 bg-amber-50/30">
+                    <p class="text-sm font-bold text-amber-700 mb-3 flex items-center gap-1">
+                        <i data-lucide="edit-3" class="w-4 h-4"></i> 내가 직접 쓰고 싶은 다른 경험이 있나요?
+                    </p>
+                    <div class="flex gap-2">
+                        <input type="text" id="custom-topic" placeholder="예) 강아지와 산책한 일, 할머니 댁에 간 일..." class="flex-grow px-4 py-3 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-400 text-sm bg-white" onkeydown="if(event.key === 'Enter') submitCustomTopic()">
+                        <button onclick="submitCustomTopic()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold px-6 py-3 rounded-xl transition-all shadow-md shrink-0">선택 완료</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- [STEP 2] 경험 떠올리기 페이지 -->
+            <div id="step-2" class="step-container hidden">
+                <!-- 상단 주제 다시 고르기 -->
+                <div class="flex justify-between items-center border-b border-slate-100 pb-4 mb-6">
+                    <div class="flex items-center gap-2">
+                        <span id="selected-topic-emoji" class="text-2xl">🏃‍♂️</span>
+                        <span class="font-extrabold text-lg text-slate-700">주제: <span id="selected-topic-text" class="text-amber-600">오래 달리기</span></span>
+                    </div>
+                    <button onclick="goToStep(1)" class="text-sm text-slate-400 hover:text-amber-600 flex items-center gap-1 transition-colors">
+                        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> 주제 다시 고르기
+                    </button>
+                </div>
+
+                <div class="text-center mb-8">
+                    <span class="bg-amber-100 text-amber-700 text-sm px-3 py-1 rounded-full font-bold">2단계: 생생하게 떠올려요</span>
+                    <h2 class="text-2xl font-extrabold mt-3 text-slate-800">내 경험을 찬찬히 떠올려 볼까요?</h2>
+                    <p class="text-slate-500 text-sm mt-2">머릿속에서 영화를 보듯이 그때의 장면을 상상하며 적어보세요.</p>
+                </div>
+
+                <div class="space-y-5 mb-8">
+                    <!-- 언제 -->
+                    <div class="experience-input-group">
+                        <label class="block text-sm font-bold text-slate-700 mb-1 flex items-center gap-1.5">
+                            <span class="inline-block w-2 h-2 rounded-full bg-amber-400"></span> 1. 언제 있었던 일인가요?
+                        </label>
+                        <div class="relative">
+                            <input type="text" id="exp-when" 
+                                   class="experience-input w-full px-4 py-3 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-400 text-sm"
+                                   placeholder="예) 지난주 체육 시간 / 뜨거운 여름방학 오후"
+                                   onfocus="handleInputFocus(this, '지난주 체육 시간 / 뜨거운 여름방학 오후')"
+                                   onblur="handleInputBlur(this, '지난주 체육 시간 / 뜨거운 여름방학 오후')">
+                            <div class="placeholder-helper text-xs text-amber-600 mt-1 hidden font-semibold">✨ 조금만 써 볼까요? 편하게 단어로 써도 좋아요!</div>
+                        </div>
+                    </div>
+
+                    <!-- 어디서 -->
+                    <div class="experience-input-group">
+                        <label class="block text-sm font-bold text-slate-700 mb-1 flex items-center gap-1.5">
+                            <span class="inline-block w-2 h-2 rounded-full bg-amber-400"></span> 2. 어디에서 있었던 일인가요?
+                        </label>
+                        <div class="relative">
+                            <input type="text" id="exp-where" 
+                                   class="experience-input w-full px-4 py-3 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-400 text-sm"
+                                   placeholder="예) 학교 운동장 / 해운대"
+                                   onfocus="handleInputFocus(this, '학교 운동장 / 해운대')"
+                                   onblur="handleInputBlur(this, '학교 운동장 / 해운대')">
+                            <div class="placeholder-helper text-xs text-amber-600 mt-1 hidden font-semibold">✨ 조금만 써 볼까요? 장소를 떠올려 봐요!</div>
+                        </div>
+                    </div>
+
+                    <!-- 누구와 -->
+                    <div class="experience-input-group">
+                        <label class="block text-sm font-bold text-slate-700 mb-1 flex items-center gap-1.5">
+                            <span class="inline-block w-2 h-2 rounded-full bg-amber-400"></span> 3. 누구와 함께 있었나요?
+                        </label>
+                        <div class="relative">
+                            <input type="text" id="exp-who" 
+                                   class="experience-input w-full px-4 py-3 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-400 text-sm"
+                                   placeholder="예) 같은 반 친구들과 선생님 / 사랑하는 가족들과 다 함께"
+                                   onfocus="handleInputFocus(this, '같은 반 친구들과 선생님 / 사랑하는 가족들과 다 함께')"
+                                   onblur="handleInputBlur(this, '같은 반 친구들과 선생님 / 사랑하는 가족들과 다 함께')">
+                            <div class="placeholder-helper text-xs text-amber-600 mt-1 hidden font-semibold">✨ 조금만 써 볼까요? 같이 있었던 사람이 누군지 적어봐요!</div>
+                        </div>
+                    </div>
+
+                    <!-- 무슨 일 -->
+                    <div class="experience-input-group">
+                        <label class="block text-sm font-bold text-slate-700 mb-1 flex items-center gap-1.5">
+                            <span class="inline-block w-2 h-2 rounded-full bg-amber-400"></span> 4. 어떤 일이 있었나요?
+                        </label>
+                        <div class="relative">
+                            <textarea id="exp-what" rows="3"
+                                   class="experience-input w-full px-4 py-3 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-400 text-sm resize-none"
+                                   placeholder="예) 체력 검사를 위해 강당을 달렸다. / 맛있는 점심을 먹고 시원한 파도에 발을 담갔다."
+                                   onfocus="handleInputFocus(this, '체력 검사를 위해 강당을 달렸다. / 맛있는 점심을 먹고 시원한 파도에 발을 담갔다.')"
+                                   onblur="handleInputBlur(this, '체력 검사를 위해 강당을 달렸다. / 맛있는 점심을 먹고 시원한 파도에 발을 담갔다.')"></textarea>
+                            <div class="placeholder-helper text-xs text-amber-600 mt-1 hidden font-semibold">✨ 조금만 써 볼까요? 그 상황을 이야기하듯이 적어보세요!</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-center">
+                    <button onclick="submitExperience()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold text-lg px-10 py-4 rounded-2xl transition-all shadow-md bounce-hover flex items-center gap-2">
+                        감각 깨우러 가기 <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- [STEP 3] 감각 수집 단계 (시각 -> 청각 -> 미각 -> 후각 -> 촉각 -> 생각/느낌) -->
+            <div id="step-3" class="step-container hidden">
+                <!-- 상단 경험 다시 떠올리기 -->
+                <div class="flex justify-between items-center border-b border-slate-100 pb-4 mb-6">
+                    <div class="flex items-center gap-2">
+                        <span id="sensory-topic-emoji" class="text-2xl">🏃‍♂️</span>
+                        <span class="font-extrabold text-lg text-slate-700">주제: <span id="sensory-topic-text" class="text-amber-600">오래 달리기</span></span>
+                    </div>
+                    <button onclick="goToStep(2)" class="text-sm text-slate-400 hover:text-amber-600 flex items-center gap-1 transition-colors">
+                        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> 경험 다시 적기
+                    </button>
+                </div>
+
+                <!-- 예쁜 감각 아이콘 진행 표시줄 -->
+                <div class="flex items-center justify-between mb-8 px-2">
+                    <div class="flex items-center gap-1 md:gap-3 w-full">
+                        <!-- 시각 -->
+                        <div id="badge-0" class="step-badge w-10 h-10 rounded-full flex items-center justify-center bg-rose-400 text-white shadow-md transition-all duration-300" title="시각(눈)">
+                            <i data-lucide="eye" class="w-5 h-5"></i>
+                        </div>
+                        <div class="flex-grow h-1.5 bg-slate-100 rounded" id="line-0"><div class="h-1.5 bg-amber-400 w-0 transition-all duration-300" id="progress-0"></div></div>
+                        <!-- 청각 -->
+                        <div id="badge-1" class="step-badge w-10 h-10 rounded-full flex items-center justify-center bg-slate-200 text-slate-400 transition-all duration-300" title="청각(귀)">
+                            <i data-lucide="ear" class="w-5 h-5"></i>
+                        </div>
+                        <div class="flex-grow h-1.5 bg-slate-100 rounded" id="line-1"><div class="h-1.5 bg-amber-400 w-0 transition-all duration-300" id="progress-1"></div></div>
+                        <!-- 미각 -->
+                        <div id="badge-2" class="step-badge w-10 h-10 rounded-full flex items-center justify-center bg-slate-200 text-slate-400 transition-all duration-300" title="미각(입)">
+                            <i data-lucide="utensils" class="w-5 h-5"></i>
+                        </div>
+                        <div class="flex-grow h-1.5 bg-slate-100 rounded" id="line-2"><div class="h-1.5 bg-amber-400 w-0 transition-all duration-300" id="progress-2"></div></div>
+                        <!-- 후각 -->
+                        <div id="badge-3" class="step-badge w-10 h-10 rounded-full flex items-center justify-center bg-slate-200 text-slate-400 transition-all duration-300" title="후각(코)">
+                            <i data-lucide="wind" class="w-5 h-5"></i>
+                        </div>
+                        <div class="flex-grow h-1.5 bg-slate-100 rounded" id="line-3"><div class="h-1.5 bg-amber-400 w-0 transition-all duration-300" id="progress-3"></div></div>
+                        <!-- 촉각 -->
+                        <div id="badge-4" class="step-badge w-10 h-10 rounded-full flex items-center justify-center bg-slate-200 text-slate-400 transition-all duration-300" title="촉각(손)">
+                            <i data-lucide="hand" class="w-5 h-5"></i>
+                        </div>
+                        <div class="flex-grow h-1.5 bg-slate-100 rounded" id="line-4"><div class="h-1.5 bg-amber-400 w-0 transition-all duration-300" id="progress-4"></div></div>
+                        <!-- 생각/느낌 -->
+                        <div id="badge-5" class="step-badge w-10 h-10 rounded-full flex items-center justify-center bg-slate-200 text-slate-400 transition-all duration-300" title="느낌(마음)">
+                            <i data-lucide="heart" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 감각별 동적 카드 -->
+                <div class="bg-amber-50/40 rounded-2xl p-6 border-2 border-amber-100 mb-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div id="sensory-icon-bg" class="bg-rose-100 p-3.5 rounded-full text-rose-500 shadow-sm">
+                            <i id="sensory-icon" data-lucide="eye" class="w-10 h-10"></i>
+                        </div>
+                        <div>
+                            <span id="sensory-title-badge" class="bg-rose-100 text-rose-700 text-xs px-2.5 py-1 rounded-full font-bold">시각 (눈으로 본 것)</span>
+                            <h3 id="sensory-question" class="text-xl font-bold text-slate-800 mt-1">그때 주변에서 무엇이 보였나요?</h3>
+                            <!-- 구체적인 가이드 서브 문구 -->
+                            <p id="sensory-subquestion" class="text-xs text-amber-600 mt-1 font-semibold">모양, 크기, 색깔을 구체적으로 써 보자!</p>
+                        </div>
+                    </div>
+
+                    <!-- 단어 힌트 리스트 -->
+                    <div class="mb-5">
+                        <p class="text-xs text-slate-500 mb-2 font-semibold">💡 마음에 드는 단어를 클릭해도 됩니다.</p>
+                        <div id="sensory-hints" class="flex flex-wrap gap-2">
+                            <!-- JS에서 힌트 낱말 동적 삽입 -->
+                        </div>
+                    </div>
+
+                    <!-- 감각 표현 작성 칸 -->
+                    <div class="relative">
+                        <textarea id="sensory-textarea" rows="3"
+                                  class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-400 text-base"
+                                  placeholder="예시가 들어갑니다..."
+                                  onfocus="handleSensoryFocus()"
+                                  onblur="handleSensoryBlur()"></textarea>
+                        <div id="sensory-helper" class="text-xs text-amber-600 mt-1 hidden font-semibold">✨ 조금만 써 볼까요? 단어나 짧은 문장도 훌륭한 시가 돼요!</div>
+                    </div>
+                </div>
+
+                <!-- 이동 조작 버튼 배치 -->
+                <div class="flex flex-col items-center gap-3">
+                    <div class="flex gap-3 w-full">
+                        <!-- 이전 단계로 이동하는 버튼 -->
+                        <button onclick="prevSensory()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm md:text-base py-4 rounded-xl transition-all border border-slate-300 flex items-center justify-center gap-2">
+                            <i data-lucide="arrow-left" class="w-4 h-4"></i> 이전 감각으로
+                        </button>
+                        <!-- 다음 단계로 이동하는 버튼 -->
+                        <button onclick="nextSensory()" class="flex-[2] bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm md:text-base py-4 rounded-xl transition-all shadow-md flex items-center justify-center gap-2">
+                            <span id="next-btn-text">이 감각 수집하기</span> <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <button onclick="skipSensory()" id="skip-btn" class="text-xs text-slate-400 hover:text-slate-600 underline font-semibold transition-colors py-1">
+                        이 감각은 건너뛸래요
+                    </button>
+                </div>
+            </div>
+
+            <!-- [STEP 4] 시 다듬기 및 편집 페이지 -->
+            <div id="step-4" class="step-container hidden">
+                <div class="text-center mb-6">
+                    <span class="bg-amber-100 text-amber-700 text-sm px-3 py-1 rounded-full font-bold">4단계: 시 다듬기</span>
+                    <h2 class="text-2xl font-extrabold mt-3 text-slate-800">모은 감각으로 시를 꾸며보세요!</h2>
+                    <p class="text-slate-500 text-sm mt-2">우리가 모은 문장들이에요. 어울리게 고치고 줄을 바꿔볼까요?</p>
+                </div>
+
+                <!-- 조작 가이드 -->
+                <div class="bg-blue-50 border border-blue-200 rounded-xl p-3 mb-5 text-xs text-blue-700 flex gap-2 items-start">
+                    <i data-lucide="info" class="w-4 h-4 shrink-0 mt-0.5"></i>
+                    <div>
+                        <p class="font-bold">행을 자유롭게 조절하고 추가해보세요!</p>
+                        <p class="mt-0.5">문장을 클릭해서 직접 고치거나, 순서를 바꾸고(<span class="font-semibold">위로, 아래로</span>), 필요 없는 문장은 <span class="font-semibold">삭제</span>할 수 있어요. 연을 나눌 때는 <span class="font-semibold">빈 줄 추가</span>를 사용해요.</p>
+                    </div>
+                </div>
+
+                <!-- 시 편집 구역 -->
+                <div class="border-2 border-amber-200 rounded-2xl p-4 bg-amber-50/20 mb-6">
+                    <div id="poem-lines-container" class="space-y-3">
+                        <!-- 동적으로 시의 행이 렌더링 됨 -->
+                    </div>
+
+                    <!-- 줄 추가 버튼 모음 -->
+                    <div class="flex gap-2 mt-4 pt-4 border-t border-dashed border-amber-200">
+                        <button onclick="addBlankLine()" class="flex-1 bg-white hover:bg-slate-50 text-slate-600 border border-slate-300 font-bold py-2 rounded-lg text-xs flex items-center justify-center gap-1 transition-all">
+                            <i data-lucide="plus" class="w-3.5 h-3.5"></i> 연 구분을 위한 빈 줄 넣기
+                        </button>
+                        <button onclick="addNewCustomLine()" class="flex-1 bg-white hover:bg-slate-50 text-slate-600 border border-slate-300 font-bold py-2 rounded-lg text-xs flex items-center justify-center gap-1 transition-all">
+                            <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i> 새로운 내용 추가하기
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 제목 및 지은이 입력 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-1">제목을 지어볼까요?</label>
+                        <input type="text" id="poem-title" placeholder="멋진 제목을 생각해보세요!" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-400 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-1">지은이 (내 이름)</label>
+                        <input type="text" id="poem-author" placeholder="지은이의 이름을 써주세요." class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-400 text-sm" oninput="checkPoemComplete()">
+                    </div>
+                </div>
+
+                <!-- 완성하기 버튼 -->
+                <button id="finish-poem-btn" onclick="finishPoem()" disabled class="w-full bg-amber-300 text-white cursor-not-allowed font-bold text-lg py-4 rounded-xl shadow-md flex items-center justify-center gap-2 transition-all">
+                    시 완성하기 <i data-lucide="check" class="w-5 h-5"></i>
+                </button>
+                <p id="finish-btn-tip" class="text-center text-xs text-rose-500 mt-2 font-medium">💡 시 제목과 지은이를 모두 작성하면 완성 버튼을 누를 수 있어요!</p>
+            </div>
+
+            <!-- [STEP 5] 시 완성 및 감상 페이지 -->
+            <div id="step-5" class="step-container hidden">
+                <div class="text-center mb-6">
+                    <span class="bg-emerald-100 text-emerald-700 text-sm px-3 py-1 rounded-full font-bold">✨ 멋진 시가 완성되었어요! ✨</span>
+                    <h2 class="text-2xl md:text-3xl font-extrabold mt-3 text-slate-800">축하합니다! 시가 멋지게 완성되었어요!</h2>
+                    <p class="text-slate-500 text-sm mt-1">친구들과 공유해보고 함께 낭송해 볼까요?</p>
+                </div>
+
+                <!-- 완성된 시 카드 배경지 모양 -->
+                <div class="relative bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:16px_16px] bg-white border-2 border-amber-300 rounded-2xl shadow-inner p-8 md:p-12 mb-8 max-w-md mx-auto">
+                    <!-- 데코레이션 핀 -->
+                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-red-400 text-white font-bold text-[10px] px-3 py-1 rounded-full shadow">
+                        📌 MY POEM
+                    </div>
+
+                    <div id="final-poem-display" class="text-center font-poem py-4">
+                        <!-- 동적으로 최종 완성된 시가 들어갑니다 -->
+                    </div>
+                </div>
+
+                <!-- 버튼 행동 영역 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-md mx-auto">
+                    <button onclick="copyPoemForPadlet()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold py-4 px-6 rounded-xl shadow-md transition-all bounce-hover flex items-center justify-center gap-2">
+                        <i data-lucide="clipboard" class="w-5 h-5"></i> 패들렛에 복사하기
+                    </button>
+                    <button onclick="goToStep(4)" class="bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 font-bold py-4 px-6 rounded-xl transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="edit-3" class="w-5 h-5"></i> 시 다시 다듬기
+                    </button>
+                </div>
+
+                <div class="text-center mt-8 pt-6 border-t border-slate-100 max-w-md mx-auto">
+                    <button onclick="resetApp()" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3 px-6 rounded-xl transition-all shadow-md flex items-center justify-center gap-2">
+                        <i data-lucide="plus-circle" class="w-5 h-5"></i> 새 주제로 또 쓰기
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="bg-slate-50 border-t border-slate-100 py-4 mt-10">
+        <div class="max-w-3xl mx-auto px-4 text-center text-xs text-slate-400">
+            © 💡 4학년 국어 감각적 표현을 활용해 경험을 시로 쓰기
+        </div>
+    </footer>
+
+    <!-- 복사 성공 모달 안내창 -->
+    <div id="toast" class="fixed bottom-10 left-1/2 -translate-x-1/2 bg-slate-800 text-white text-sm px-6 py-3 rounded-full shadow-xl opacity-0 transition-opacity pointer-events-none duration-300 z-50 flex items-center gap-2">
+        <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+        <span>글이 클립보드에 복사되었습니다! 패들렛에 붙여넣기(Ctrl+V) 해보세요!</span>
+    </div>
+
+    <!-- 스크립트 영역 -->
+    <script>
+        // 전역 상태 데이터
+        const state = {
+            currentStep: 0, // 0단계(인트로)부터 시작하도록 설정
+            selectedTopic: '',
+            selectedEmoji: '',
+            experience: {
+                when: '',
+                where: '',
+                who: '',
+                what: ''
+            },
+            sensoryIndex: 0,
+            // 6개 단계의 감각 수집 (시각, 청각, 미각, 후각, 촉각, 생각/느낌)
+            sensorySteps: [
+                {
+                    key: 'sight',
+                    name: '시각',
+                    badge: '시각 (눈으로 본 것)',
+                    icon: 'eye',
+                    color: 'rose',
+                    question: '그때 주변에서 무엇이 보였나요?',
+                    subquestion: '모양, 크기, 색깔을 구체적으로 써 보자!',
+                    placeholder: '빨갛게 잘 익은 방울토마토가 대롱대롱 매달려 있다. / 시원하게 철썩이는 파란 파도가 눈앞에 춤췄다.',
+                    defaultPlaceholder: '빨갛게 잘 익은 방울토마토가 대롱대롱 매달려 있다. / 시원하게 철썩이는 파란 파도가 눈앞에 춤췄다.',
+                    customPlaceholders: {
+                        '오래 달리기': '빨개진 친구들의 얼굴이 스쳐 지나간다. / 뱅글뱅글 멀게만 보이는 운동장 트랙이다.',
+                        '채소 키우기': '초록색 작은 새싹이 흙을 밀치고 쏙 고개를 내밀었다. / 빨갛게 익어가는 예쁜 방울토마토이다.',
+                        '여름 바다': '끝없이 펼쳐진 파란 바다와 춤추는 파도가 보인다. / 모래사장 위에 알록달록 알갱이들이 반짝인다.',
+                        '떡볶이': '새빨갛고 찐득한 국물이 보글보글 끓고 있다. / 노란 단무지 두 조각이 옆에 놓여 있다.',
+                        '비 오는 날': '하늘에서 투명한 빗방울이 유리창을 톡톡 건드린다. / 길가에 알록달록 우산 꽃이 활짝 피어났다.',
+                        '친구와 싸운 일': '잔뜩 화가 나서 붉어진 친구의 두 볼이 보인다. / 찬바람이 부는 것처럼 얼어붙은 교실 풍경이다.'
+                    },
+                    hints: {
+                        '오래 달리기': ['빙글빙글', '붉어진 얼굴', '펄럭이는 체육복', '끝없는 트랙', '빛나는 금메달'],
+                        '채소 키우기': ['파릇파릇', '초록 새싹', '아침 이슬', '대롱대롱 열매', '검은 흙흙'],
+                        '여름 바다': ['새파란 바다', '춤추는 파도', '황금빛 모래', '알록달록 파라솔', '하얀 갈매기'],
+                        '떡볶이': ['빨간 국물', '보글보글 김', '동글동글 어묵', '샛노란 단무지', '쫀득한 떡'],
+                        '비 오는 날': ['투명한 빗방울', '알록달록 우산', '물웅덩이', '흐린 회색 하늘', '송골송골 창문'],
+                        '친구와 싸운 일': ['찌푸린 미간', '잔뜩 화난 얼굴', '차가운 침묵', '싸늘한 교실', '멀어진 발걸음'],
+                        '기본': ['반짝반짝', '우뚝 솟은', '새하얀', '빙그르르', '어둑어둑']
+                    }
+                },
+                {
+                    key: 'hearing',
+                    name: '청각',
+                    badge: '청각 (귀로 들은 소리)',
+                    icon: 'ear',
+                    color: 'blue',
+                    question: '그때 어떤 소리들이 귀에 들렸나요?',
+                    subquestion: '흉내 내는 말을 넣어 봐요!',
+                    placeholder: '바람이 귓가를 쌩쌩 스쳐 지나갔다. / 파도가 철썩철썩 모래성을 부수었다.',
+                    defaultPlaceholder: '바람이 귓가를 쌩쌩 스쳐 지나갔다. / 파도가 철썩철썩 모래성을 부수었다.',
+                    customPlaceholders: {
+                        '오래 달리기': '쿵쾅쿵쾅 터질 것 같은 심장 소리만 들린다. / 친구들이 힘내라고 짝짝짝 박수를 친다.',
+                        '채소 키우기': '창가에서 들리는 짹짹 참새들의 아침 노래 소리이다. / 물뿌리개로 물을 줄 때 촉촉촉 물이 떨어졌다.',
+                        '여름 바다': '파도가 밀려왔다 밀려가며 촤아아 소리를 낸다. / 친구들의 신나는 웃음소리가 까르르 들린다.',
+                        '떡볶이': '보글보글 맛있게 조려지는 가스 불 소리이다. / 친구들이 연신 습-하- 맵다고 내는 소리이다.',
+                        '비 오는 날': '지붕 위로 비가 투둑투둑 장난치는 소리가 들린다. / 웅덩이를 밟을 때마다 첨벙첨벙 노래를 부른다.',
+                        '친구와 싸운 일': '쿵 하고 교실 문이 세차게 닫히는 소리이다. / 마음에 찬바람이 쌩 지나가는 소리만 났다.'
+                    },
+                    hints: {
+                        '오래 달리기': ['쿵쾅쿵쾅', '쌩쌩', '하악하악 숨소리', '와아아 함성', '토닥토닥'],
+                        '채소 키우기': ['짹짹', '촉촉촉', '조올졸', '보슬보슬', '새소리'],
+                        '여름 바다': ['철썩철썩', '촤아아', '까르르', '붕붕 갈매기', '시원한 바람 소리'],
+                        '떡볶이': ['보글보글', '습-하-', '쩝쩝', '냠냠', '와글와글'],
+                        '비 오는 날': ['투둑투둑', '첨벙첨벙', '쏴아아', '쏴-', '또르르'],
+                        '친구와 싸운 일': ['쾅!', '쌩쌩 바람 소리', '뚝', '소곤소곤', '차갑고 무거운 조용함'],
+                        '기본': ['우당탕', '사각사각', '딸랑딸랑', '수군수군', '소곤소곤']
+                    }
+                },
+                {
+                    key: 'taste',
+                    name: '미각',
+                    badge: '미각 (혀로 느낀 맛)',
+                    icon: 'utensils',
+                    color: 'amber',
+                    question: '어떤 맛이 느껴졌나요?',
+                    subquestion: '',
+                    placeholder: '입술이 따끔거릴 정도로 매콤하고 달콤한 떡볶이 맛! / 시원한 아이스크림을 베어 물자 입안이 꽁꽁 얼었다.',
+                    defaultPlaceholder: '입술이 따끔거릴 정도로 매콤하고 달콤한 떡볶이 맛! / 시원한 아이스크림을 베어 물자 입안이 꽁꽁 얼었다.',
+                    customPlaceholders: {
+                        '오래 달리기': '입안이 바짝바짝 말라 침이 끈적해진 쓴맛이다. / 달리기가 끝나고 꿀꺽꿀꺽 마신 시원한 물의 단맛!',
+                        '채소 키우기': '갓 따서 아삭하고 시큼 달콤한 방울토마토 맛이다. / 물을 머금고 싱그러운 풀 맛이 나는 것 같다.',
+                        '여름 바다': '입속으로 슥 들어온 짭조름한 바닷물 맛이다. / 바닷가에서 먹은 달콤 시원한 수박 한 입 맛이다.',
+                        '떡볶이': '매콤하면서도 달콤해서 자꾸 당기는 마법의 국물 맛이다. / 콧물이 쏙 나올 만큼 알싸한 매운맛!',
+                        '비 오는 날': '우산을 들고 가다 혀로 살짝 맛본 빗방울의 싱거운 맛이다. / 비 오는 날 노릇노릇 부쳐 먹은 부침개의 고소함!',
+                        '친구와 싸운 일': '눈물이 핑 돌며 혀끝까지 전해지는 씁쓸한 기분이다. / 미안해서 침이 꿀꺽 넘어가는 텁텁한 맛이다.'
+                    },
+                    hints: {
+                        '오래 달리기': ['꿀맛 같은 단물', '바짝 마른 맛', '짭조름한 땀방울', '시원한 물', '상큼한 음료수'],
+                        '채소 키우기': ['상큼 아삭', '시큼 달콤', '싱그러운 풀 맛', '꿀맛 토마토', '신선함'],
+                        '여름 바다': ['짭조름한 바다', '달콤한 수박', '새콤한 레모네이드', '달콤 소프트콘', '얼큰한 라면'],
+                        '떡볶이': ['매콤 달콤', '입이 얼얼한 매운맛', '쫀득쫀득', '고소한 치즈 맛', '혀가 찌릿한'],
+                        '비 오는 날': ['싱거운 빗물', '고소한 부침개', '달달한 핫초코', '따끈한 국물', '밍밍한 맛'],
+                        '친구와 싸운 일': ['씁쓸한 기분', '꿀꺽 삼킨 눈물', '텁텁한 입', '맛이 안 느껴짐', '시큼한 마음'],
+                        '기본': ['새콤달콤', '사르르 녹는', '쌉싸름한', '달콤달콤', '짭짤한']
+                    }
+                },
+                {
+                    key: 'smell',
+                    name: '후각',
+                    badge: '후각 (코로 맡은 냄새)',
+                    icon: 'wind',
+                    color: 'emerald',
+                    question: '그때 코로 스며든 냄새는 무엇이었나요?',
+                    subquestion: '',
+                    placeholder: '흙이 촉촉하게 젖으며 나는 구수한 흙내음이 났다. / 달콤 짭조름한 소스 냄새가 코를 콕 찔렀다.',
+                    defaultPlaceholder: '흙이 촉촉하게 젖으며 나는 구수한 흙내음이 났다. / 달콤 짭조름한 소스 냄새가 코를 콕 찔렀다.',
+                    customPlaceholders: {
+                        '오래 달리기': '운동장 구석에서 솔솔 풍겨오는 향긋한 풀잎 냄새이다. / 온몸을 땀으로 적신 땀방울의 짭짤한 냄새이다.',
+                        '채소 키우기': '화분의 흙에서 솔솔 나는 구수하고 따뜻한 흙냄새이다. / 잎사귀를 슥 만질 때 뿜어 나오는 싱그러운 초록 향기!',
+                        '여름 바다': '파도가 실어다 준 짭조름한 바다 소금 냄새이다. / 온몸에 바른 달콤하고 부드러운 선크림 향기이다.',
+                        '떡볶이': '어묵 국물에서 풍기는 향긋하고 구수한 멸치 육수 냄새이다. / 고춧가루의 칼칼하고 매운 향이 내 코를 콕 찔렀다.',
+                        '비 오는 날': '비에 젖은 아스팔트와 흙이 뿜어내는 촉촉하고 은근한 흙냄새이다. / 비를 씻어낸 상쾌하고 깨끗한 공기 향기이다.',
+                        '친구와 싸운 일': '화가 나서 후끈해진 콧바람의 냄새이다. / 친구의 지우개에서 풍기던 어렴풋한 인공 포도 향기이다.'
+                    },
+                    hints: {
+                        '오래 달리기': ['푸릇한 풀 냄새', '시큼한 땀 냄새', '구수한 먼지 향', '시원한 바람 향', '상쾌함'],
+                        '채소 키우기': ['촉촉한 흙내음', '싱그러운 풀 향기', '향긋한 꽃향기', '햇볕 냄새', '상큼한 잎새 향'],
+                        '여름 바다': ['짭조름한 소금기', '달콤 선크림', '바다 냄새', '코끝을 스치는 바람', '비릿함'],
+                        '떡볶이': ['칼칼한 고춧가루', '달콤한 소스 향', '구수한 가쓰오부시', '매콤한 김', '향긋한 대파'],
+                        '비 오는 날': ['구수한 먼지 비 냄새', '젖은 흙 냄새', '깨끗하고 상쾌한 향', '우산 고무 냄새', '촉촉함'],
+                        '친구와 싸운 일': ['뜨거운 콧김', '먼지 나는 공기', '포도 지우개 향', '싸늘한 바람 냄새', '답답한 향기'],
+                        '기본': ['향긋한', '구수한', '쿰쿰한', '코를 찌르는', '상쾌한']
+                    }
+                },
+                {
+                    key: 'touch',
+                    name: '촉각',
+                    badge: '촉각 (피부로 느낀 느낌)',
+                    icon: 'hand',
+                    color: 'indigo',
+                    question: '만지거나 닿았을 때 어떤 느낌이 들었나요?',
+                    subquestion: '',
+                    placeholder: '차가운 빗방울이 내 뺨을 부드럽게 톡톡 건드렸다. / 보드라운 모래가 발가락 사이사이로 스르륵 흘러내렸다.',
+                    defaultPlaceholder: '차가운 빗방울이 내 뺨을 부드럽게 톡톡 건드렸다. / 보드라운 모래가 발가락 사이사이로 스르륵 흘러내렸다.',
+                    customPlaceholders: {
+                        '오래 달리기': '이마에서 뺨을 타고 흘러내리는 뜨겁고 주르륵한 땀방울! / 온몸을 땀으로 시원하게 식혀주는 차가운 바람의 느낌이다.',
+                        '채소 키우기': '손끝으로 부드럽고 푹신하게 만져지는 따스한 흙의 감촉이다. / 물을 잔뜩 머금고 탱탱하고 단단해진 잎사귀의 느낌!',
+                        '여름 바다': '뜨겁게 내리쬐어 살갗이 데워질 것 같던 모래밭 감촉이다. / 한 번에 온몸을 시원하게 감싸 안는 청량한 바닷물 느낌이다.',
+                        '떡볶이': '이로 씹었을 때 쫀득쫀득하고 말랑하게 밀려드는 떡의 느낌이다. / 먹으면 먹을수록 혓바닥이 후끈후끈 달아오르는 뜨거움!',
+                        '비 오는 날': '뺨으로 톡 흘러내리는 빗물 한 방울의 차가운 미소이다. / 젖어버린 축축한 양말이 발을 꽉 껴안는 답답한 느낌이다.',
+                        '친구와 싸운 일': '부르르 떨리는 꽉 쥔 주먹의 차갑고 단단한 감촉이다. / 등덜미로 찬바람이 스쳐 가며 털이 곤두서는 차가운 소름이다.'
+                    },
+                    hints: {
+                        '오래 달리기': ['주르륵 흘러내리는 땀', '뺨을 치는 거친 바람', '뜨겁게 달아오른 뺨', '후끈후끈', '터질 듯한 숨'],
+                        '채소 키우기': ['포슬포슬한 흙', '말랑말랑 열매', '까칠까칠 줄기', '탱글탱글 잎새', '보드라운 감촉'],
+                        '여름 바다': ['뜨끈뜨끈한 모래', '발을 간지럽히는 모래', '차가운 물줄기', '찰랑찰랑 파도', '미끈한 미역'],
+                        '떡볶이': ['쫀득쫀득', '쫄깃벌렁', '후끈후끈', '말랑말랑', '입술이 찌릿찌릿'],
+                        '비 오는 날': ['톡톡 건드리는 빗방울', '미끄러운 바닥', '축축하게 젖은 양말', '차가운 바람', '눅눅함'],
+                        '친구와 싸운 일': ['부르르 떨림', '꽉 쥔 차가운 손', '식은땀 주르륵', '등덜미가 오싹', '얼어붙은 몸'],
+                        '기본': ['까칠까칠', '들쭉날쭉', '부들부들', '미끈미끈', '폭신폭신']
+                    }
+                },
+                {
+                    key: 'feeling',
+                    name: '마음',
+                    badge: '생각이나 느낌 (내 마음)',
+                    icon: 'heart',
+                    color: 'purple',
+                    question: '그때 머릿속에 가득했던 내 생각이나 마음은 어땠나요?',
+                    subquestion: '',
+                    placeholder: '내가 키운 초록 보물이 자라나니 세상을 다 가진 듯 기뻤다. / 파도야, 내 소원을 하늘 높이 배달해 줄래?',
+                    defaultPlaceholder: '내가 키운 초록 보물이 자라나니 세상을 다 가진 듯 기뻤다. / 파도야, 내 소원을 하늘 높이 배달해 줄래?',
+                    customPlaceholders: {
+                        '오래 달리기': '끝까지 달리기를 잘 해낸 내가 커다란 영웅처럼 느껴졌다. / 가슴이 뻥 뚫리듯이 시원하고 자랑스러운 하루였다.',
+                        '채소 키우기': '매일 정성스레 돌본 초록 새싹이 자란 모습이 보석처럼 귀여웠다. / 얼른 무럭무럭 자라서 맛있는 선물 되어줘.',
+                        '여름 바다': '여름 바다가 시원한 목소리로 나에게 반갑게 인사해 주는 것 같았다. / 영원히 오늘 하루가 가슴에 모래성처럼 남길 바랐다.',
+                        '떡볶이': '친구와 머리를 맞대고 입을 호호 불며 먹는 이 순간이 행복이다. / 매워서 흘리는 눈물인지, 맛있어 흘리는 눈물인지 신난다.',
+                        '비 오는 날': '우산을 두드리는 빗물이 나에게 들려주는 가벼운 피아노 노래였다. / 우울했던 내 마음도 깨끗하게 씻겨 나간 것 같았다.',
+                        '친구와 싸운 일': '그 작은 지우개 가루 때문에 화를 냈던 내가 미워졌다. / 미안하다는 그 짧고 소중한 말을 내일은 꼭 들려주고 싶다.'
+                    },
+                    hints: {
+                        '오래 달리기': ['해냈다!', '벅찬 행복함', '보고 싶었다', '후회되어서 눈물이 났다', '자랑스러운 미소'],
+                        '채소 키우기': ['기특하고 소중함', '보고 싶었다', '무럭무럭 자라라', '마법 같은 시간', '나의 작은 우주'],
+                        '여름 바다': ['마법 같은 시간', '가슴이 뻥 뚫림', '보고 싶었다', '꿈같은 바다', '이대로 멈춰라'],
+                        '떡볶이': ['세상에서 가장 맛있는 맛', '행복한 수다', '보고 싶었다', '호호 부는 정겨움', '매워도 멈출 수 없는'],
+                        '비 오는 날': ['마음이 깨끗해짐', '포근함', '보고 싶었다', '하늘이 연주하는 노래', '세상이 촉촉해진'],
+                        '친구와 싸운 일': ['미안해서 시린 마음', '보고 싶었다', '후회되어서 눈물이 났다', '풀리지 않는 마음', '짧고 소중한 말'],
+                        '기본': ['보고 싶었다', '후회되어서 눈물이 났다', '가슴 벅찬', '가을 하늘 닮은', '구름 위를 걷는', '사르르 풀린', '따뜻한 마음']
+                    }
+                }
+            ],
+            // 각 감각 단계에서 사용자가 작성한 문장들을 저장 (초기값 지정으로 앞뒤 이동 원활하게 대응)
+            collectedSensorySentences: [
+                { sensoryName: '시각', text: '' },
+                { sensoryName: '청각', text: '' },
+                { sensoryName: '미각', text: '' },
+                { sensoryName: '후각', text: '' },
+                { sensoryName: '촉각', text: '' },
+                { sensoryName: '마음', text: '' }
+            ]
+        };
+
+        // 초기 앱 셋팅
+        window.onload = function() {
+            lucide.createIcons();
+            goToStep(0); // 앱 로드 시 항상 0단계(대문 페이지)로 가도록 보장
+        };
+
+        // 앱 초기화 및 새로 시작하기
+        function resetApp() {
+            state.currentStep = 0;
+            state.selectedTopic = '';
+            state.selectedEmoji = '';
+            state.experience = { when: '', where: '', who: '', what: '' };
+            state.sensoryIndex = 0;
+            state.collectedSensorySentences = [
+                { sensoryName: '시각', text: '' },
+                { sensoryName: '청각', text: '' },
+                { sensoryName: '미각', text: '' },
+                { sensoryName: '후각', text: '' },
+                { sensoryName: '촉각', text: '' },
+                { sensoryName: '마음', text: '' }
+            ];
+            
+            // 입력 폼 비우기
+            document.getElementById('custom-topic').value = '';
+            document.getElementById('exp-when').value = '';
+            document.getElementById('exp-where').value = '';
+            document.getElementById('exp-who').value = '';
+            document.getElementById('exp-what').value = '';
+            document.getElementById('poem-title').value = '';
+            document.getElementById('poem-author').value = '';
+            
+            goToStep(0);
+        }
+
+        // 특정 스텝으로 이동하기
+        function goToStep(stepNum) {
+            state.currentStep = stepNum;
+            document.querySelectorAll('.step-container').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`step-${stepNum}`).classList.remove('hidden');
+            
+            if (stepNum === 3) {
+                renderSensoryStep();
+            } else if (stepNum === 4) {
+                renderPoemEditor();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // [1단계] 주제 선택
+        function selectTopic(topicName, emoji) {
+            state.selectedTopic = topicName;
+            state.selectedEmoji = emoji;
+            proceedToStep2();
+        }
+
+        // [1단계] 직접 입력한 주제 제출
+        function submitCustomTopic() {
+            const val = document.getElementById('custom-topic').value.trim();
+            if (!val) {
+                alert('경험한 주제를 간단하게 적어주세요! 😊');
+                return;
+            }
+            state.selectedTopic = val;
+            state.selectedEmoji = '🎨';
+            proceedToStep2();
+        }
+
+        function proceedToStep2() {
+            // 상단 가이드 셋팅
+            document.getElementById('selected-topic-emoji').innerText = state.selectedEmoji;
+            document.getElementById('selected-topic-text').innerText = state.selectedTopic;
+            document.getElementById('sensory-topic-emoji').innerText = state.selectedEmoji;
+            document.getElementById('sensory-topic-text').innerText = state.selectedTopic;
+
+            // 주제에 맞춰 감각 카드 플레이스홀더 동적 반영
+            state.sensorySteps.forEach(sensory => {
+                if (sensory.customPlaceholders && sensory.customPlaceholders[state.selectedTopic]) {
+                    sensory.placeholder = sensory.customPlaceholders[state.selectedTopic];
+                } else {
+                    sensory.placeholder = sensory.defaultPlaceholder;
+                }
+            });
+
+            goToStep(2);
+        }
+
+        // [플레이스홀더 제어 로직] 
+        // 포커스시 내용을 날리고 멘트를 동적으로 띄움
+        function handleInputFocus(inputEl, basePlaceholder) {
+            inputEl.dataset.realPlaceholder = inputEl.placeholder;
+            inputEl.placeholder = '';
+            
+            // "조금만 써 볼까요?" 헬퍼 텍스트 활성화
+            const helper = inputEl.parentElement.querySelector('.placeholder-helper');
+            if (helper) {
+                helper.classList.remove('hidden');
+            }
+        }
+
+        function handleInputBlur(inputEl, basePlaceholder) {
+            if (inputEl.value.trim() === '') {
+                inputEl.placeholder = inputEl.dataset.realPlaceholder || basePlaceholder;
+            }
+            // 헬퍼 텍스트 감추기
+            const helper = inputEl.parentElement.querySelector('.placeholder-helper');
+            if (helper) {
+                helper.classList.add('hidden');
+            }
+        }
+
+        // [2단계] 경험 완료 버튼 클릭
+        function submitExperience() {
+            state.experience.when = document.getElementById('exp-when').value.trim();
+            state.experience.where = document.getElementById('exp-where').value.trim();
+            state.experience.who = document.getElementById('exp-who').value.trim();
+            state.experience.what = document.getElementById('exp-what').value.trim();
+
+            // 유효성 체크는 아주 부드럽게 유도만 함 (비어 있으면 기본 가이드 단어를 그냥 넣어줌)
+            if (!state.experience.when) state.experience.when = '그때 그 어느 날';
+            if (!state.experience.where) state.experience.where = '내가 있던 소중한 곳';
+            if (!state.experience.who) state.experience.who = '나와 함께했던 누군가';
+            if (!state.experience.what) state.experience.what = '어떤 아주 재미있던 일';
+
+            state.sensoryIndex = 0;
+            // 배열 리셋하면서 이름과 빈 공간 유지
+            state.collectedSensorySentences = [
+                { sensoryName: '시각', text: '' },
+                { sensoryName: '청각', text: '' },
+                { sensoryName: '미각', text: '' },
+                { sensoryName: '후각', text: '' },
+                { sensoryName: '촉각', text: '' },
+                { sensoryName: '마음', text: '' }
+            ];
+            goToStep(3);
+        }
+
+        // [3단계] 감각 수집 페이지 렌더링
+        function renderSensoryStep() {
+            const index = state.sensoryIndex;
+            const currentSensory = state.sensorySteps[index];
+
+            // 상단 프로그레스 바 UI 업데이트 (예쁜 아이콘들로 변경)
+            for (let i = 0; i < 6; i++) {
+                const badge = document.getElementById(`badge-${i}`);
+                const progress = document.getElementById(`progress-${i}`);
+                
+                if (i < index) {
+                    // 완료된 스텝
+                    badge.className = "step-badge w-10 h-10 rounded-full flex items-center justify-center bg-amber-500 text-white shadow-md scale-100 ring-2 ring-amber-100 transition-all duration-300";
+                    if (progress) progress.style.width = "100%";
+                } else if (i === index) {
+                    // 현재 스텝
+                    badge.className = "step-badge w-11 h-11 rounded-full flex items-center justify-center bg-rose-400 text-white shadow-lg scale-110 ring-4 ring-rose-100 transition-all duration-300";
+                    if (progress) progress.style.width = "50%";
+                } else {
+                    // 미래 스텝
+                    badge.className = "step-badge w-10 h-10 rounded-full flex items-center justify-center bg-slate-200 text-slate-400 transition-all duration-300";
+                    if (progress) progress.style.width = "0%";
+                }
+            }
+
+            // 카드 안의 내용 업데이트
+            const iconBg = document.getElementById('sensory-icon-bg');
+            const iconEl = document.getElementById('sensory-icon');
+            const titleBadge = document.getElementById('sensory-title-badge');
+            const questionEl = document.getElementById('sensory-question');
+            const subquestionEl = document.getElementById('sensory-subquestion');
+            const textareaEl = document.getElementById('sensory-textarea');
+            const hintsContainer = document.getElementById('sensory-hints');
+
+            // 색상 테마 동적 변경
+            let themeColor = 'rose';
+            if (currentSensory.color === 'blue') themeColor = 'blue';
+            if (currentSensory.color === 'amber') themeColor = 'amber';
+            if (currentSensory.color === 'emerald') themeColor = 'emerald';
+            if (currentSensory.color === 'indigo') themeColor = 'indigo';
+            if (currentSensory.color === 'purple') themeColor = 'purple';
+
+            // 큰 카드 아이콘 및 배지 변경
+            iconEl.setAttribute('data-lucide', currentSensory.icon);
+            titleBadge.innerText = currentSensory.badge;
+            questionEl.innerText = `${state.selectedTopic} ${currentSensory.question}`;
+            
+            // 질문 하단 서브 질문 처리
+            if (currentSensory.subquestion) {
+                subquestionEl.innerText = currentSensory.subquestion;
+                subquestionEl.classList.remove('hidden');
+            } else {
+                subquestionEl.innerText = '';
+                subquestionEl.classList.add('hidden');
+            }
+
+            // 기존 작성해둔 데이터가 존재하면 복원하고, 없으면 빈값(플레이스홀더) 제공
+            if (state.collectedSensorySentences[index] && state.collectedSensorySentences[index].text) {
+                textareaEl.value = state.collectedSensorySentences[index].text;
+            } else {
+                textareaEl.value = '';
+            }
+            textareaEl.placeholder = currentSensory.placeholder;
+
+            // 힌트 낱말 배치
+            hintsContainer.innerHTML = '';
+            const topicKey = state.sensorySteps[index].hints[state.selectedTopic] ? state.selectedTopic : '기본';
+            const currentHints = state.sensorySteps[index].hints[topicKey];
+
+            currentHints.forEach(hint => {
+                const btn = document.createElement('button');
+                btn.className = "bg-white hover:bg-amber-100 border border-amber-200 text-amber-800 text-xs font-semibold px-3 py-1.5 rounded-full transition-all bounce-hover shadow-sm";
+                btn.innerText = hint;
+                btn.onclick = () => insertHintWord(hint);
+                hintsContainer.appendChild(btn);
+            });
+
+            // 마지막 버튼 문구 수정
+            const nextBtnText = document.getElementById('next-btn-text');
+            if (index === 5) {
+                nextBtnText.innerText = '마지막 생각 모으고 시 다듬으러 가기';
+            } else {
+                nextBtnText.innerText = `이 ${currentSensory.name} 모으기`;
+            }
+
+            // 루시드 아이콘 재생성
+            lucide.createIcons();
+        }
+
+        // [3단계] 힌트 낱말 주입
+        function insertHintWord(word) {
+            const textarea = document.getElementById('sensory-textarea');
+            const currentVal = textarea.value.trim();
+            if (currentVal === '') {
+                textarea.value = word + ' ';
+            } else {
+                textarea.value = currentVal + ' ' + word + ' ';
+            }
+            textarea.focus();
+        }
+
+        // [3단계] 감각 입력칸 포커스 처리
+        function handleSensoryFocus() {
+            const textarea = document.getElementById('sensory-textarea');
+            textarea.dataset.tempPlaceholder = textarea.placeholder;
+            textarea.placeholder = '';
+            document.getElementById('sensory-helper').classList.remove('hidden');
+        }
+
+        // [3단계] 감각 입력칸 블러 처리
+        function handleSensoryBlur() {
+            const textarea = document.getElementById('sensory-textarea');
+            if (textarea.value.trim() === '') {
+                textarea.placeholder = textarea.dataset.tempPlaceholder || '';
+            }
+            document.getElementById('sensory-helper').classList.add('hidden');
+        }
+
+        // [3단계] 다음 감각으로 넘어가기
+        function nextSensory() {
+            const textarea = document.getElementById('sensory-textarea');
+            const inputVal = textarea.value.trim();
+            const currentSensory = state.sensorySteps[state.sensoryIndex];
+
+            // 사용자가 글을 썼다면 대입하고, 쓰지 않았다면 추천 예시 중 한 문장 자동 지정
+            let finalSentence = inputVal;
+            if (!finalSentence) {
+                const examples = currentSensory.placeholder.split(' / ');
+                finalSentence = examples[0];
+            }
+
+            // 입력 데이터 업데이트 저장
+            state.collectedSensorySentences[state.sensoryIndex] = {
+                sensoryName: currentSensory.name,
+                text: finalSentence
+            };
+
+            proceedSensoryStep();
+        }
+
+        // [3단계] 이전 감각으로 돌아가기 (데이터 보존용)
+        function prevSensory() {
+            const textarea = document.getElementById('sensory-textarea');
+            const inputVal = textarea.value.trim();
+
+            // 현재 적은 문장이 있다면 일단 임시 보관해두기
+            if (inputVal) {
+                state.collectedSensorySentences[state.sensoryIndex].text = inputVal;
+            }
+
+            if (state.sensoryIndex > 0) {
+                state.sensoryIndex--;
+                renderSensoryStep();
+            } else {
+                // 첫번째 감각(시각)에서 이전으로 누르면 2단계(경험 화면)로 안전하게 이동
+                goToStep(2);
+            }
+        }
+
+        // [3단계] 이번 감각 건너뛰기
+        function skipSensory() {
+            // 이번 칸은 공백 처리해서 넘어가기
+            state.collectedSensorySentences[state.sensoryIndex] = {
+                sensoryName: state.sensorySteps[state.sensoryIndex].name,
+                text: '' 
+            };
+            proceedSensoryStep();
+        }
+
+        // 감각 단계를 한 단계 전진하거나 다듬기 페이지로 넘기기
+        function proceedSensoryStep() {
+            if (state.sensoryIndex < 5) {
+                state.sensoryIndex++;
+                renderSensoryStep();
+            } else {
+                // 다 모았다면 편집 단계로 넘어감
+                goToStep(4);
+            }
+        }
+
+        // [4단계] 시 편집 및 다듬기 화면 렌더링
+        function renderPoemEditor() {
+            const container = document.getElementById('poem-lines-container');
+            container.innerHTML = '';
+
+            // 아무 글도 안 들어왔을 경우 방어 코드
+            const hasData = state.collectedSensorySentences.some(item => item.text && item.text.trim() !== '');
+            if (!hasData) {
+                state.collectedSensorySentences = [
+                    { sensoryName: '내 시', text: '내가 직접 지어보는 소중한 이야기의 첫 걸음' }
+                ];
+            }
+
+            state.collectedSensorySentences.forEach((item, idx) => {
+                const lineDiv = document.createElement('div');
+                lineDiv.className = "flex items-center gap-2 bg-white p-2.5 rounded-xl border border-slate-200 shadow-sm";
+
+                // 감각 명칭 라벨 
+                const label = document.createElement('span');
+                label.className = "text-[10px] bg-slate-100 text-slate-500 font-bold px-2 py-1 rounded shrink-0 w-12 text-center";
+                label.innerText = item.sensoryName || '시의 행';
+
+                // 텍스트 필드 (인라인 수정 가능하게 함)
+                const input = document.createElement('input');
+                input.type = "text";
+                input.value = item.text;
+                input.className = "flex-grow text-sm font-semibold text-slate-700 px-2 py-1 border-b border-transparent focus:border-amber-400 focus:outline-none";
+                input.oninput = (e) => {
+                    state.collectedSensorySentences[idx].text = e.target.value;
+                };
+
+                // 조작 버튼들 (위로, 아래로, 삭제)
+                const btnContainer = document.createElement('div');
+                btnContainer.className = "flex gap-1 shrink-0";
+
+                // 위로 버튼
+                const upBtn = document.createElement('button');
+                upBtn.className = "p-1.5 hover:bg-slate-100 rounded text-slate-400 hover:text-amber-600 transition-all";
+                upBtn.title = "위로 올리기";
+                upBtn.innerHTML = `<i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>`;
+                upBtn.onclick = () => moveLine(idx, -1);
+
+                // 아래로 버튼
+                const downBtn = document.createElement('button');
+                downBtn.className = "p-1.5 hover:bg-slate-100 rounded text-slate-400 hover:text-amber-600 transition-all";
+                downBtn.title = "아래로 내리기";
+                downBtn.innerHTML = `<i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>`;
+                downBtn.onclick = () => moveLine(idx, 1);
+
+                // 삭제 버튼
+                const delBtn = document.createElement('button');
+                delBtn.className = "p-1.5 hover:bg-rose-50 rounded text-slate-400 hover:text-rose-600 transition-all";
+                delBtn.title = "삭제하기";
+                delBtn.innerHTML = `<i data-lucide="trash-2" class="w-3.5 h-3.5"></i>`;
+                delBtn.onclick = () => deleteLine(idx);
+
+                btnContainer.appendChild(upBtn);
+                btnContainer.appendChild(downBtn);
+                btnContainer.appendChild(delBtn);
+
+                lineDiv.appendChild(label);
+                lineDiv.appendChild(input);
+                lineDiv.appendChild(btnContainer);
+
+                container.appendChild(lineDiv);
+            });
+
+            lucide.createIcons();
+            checkPoemComplete();
+        }
+
+        // 라인 위치 이동 함수
+        function moveLine(index, direction) {
+            const targetIndex = index + direction;
+            if (targetIndex < 0 || targetIndex >= state.collectedSensorySentences.length) return;
+            
+            const temp = state.collectedSensorySentences[index];
+            state.collectedSensorySentences[index] = state.collectedSensorySentences[targetIndex];
+            state.collectedSensorySentences[targetIndex] = temp;
+            
+            renderPoemEditor();
+        }
+
+        // 라인 삭제 함수
+        function deleteLine(index) {
+            state.collectedSensorySentences.splice(index, 1);
+            renderPoemEditor();
+        }
+
+        // 연 구분을 위한 빈 줄 삽입
+        function addBlankLine() {
+            state.collectedSensorySentences.push({
+                sensoryName: '연 구분',
+                text: '' 
+            });
+            renderPoemEditor();
+        }
+
+        // 새로운 나만의 문장 직접 추가
+        function addNewCustomLine() {
+            state.collectedSensorySentences.push({
+                sensoryName: '새로운 행',
+                text: '내가 더 쓰고 싶은 멋진 문장을 적어보세요.'
+            });
+            renderPoemEditor();
+        }
+
+        // 제목 및 지은이 완성 여부 체크
+        function checkPoemComplete() {
+            const title = document.getElementById('poem-title').value.trim();
+            const author = document.getElementById('poem-author').value.trim();
+            const finishBtn = document.getElementById('finish-poem-btn');
+            const finishBtnTip = document.getElementById('finish-btn-tip');
+
+            if (title !== '' && author !== '') {
+                finishBtn.disabled = false;
+                finishBtn.className = "w-full bg-amber-500 hover:bg-amber-600 text-white cursor-pointer font-bold text-lg py-4 rounded-xl shadow-md flex items-center justify-center gap-2 transition-all bounce-hover";
+                finishBtnTip.classList.add('hidden');
+            } else {
+                finishBtn.disabled = true;
+                finishBtn.className = "w-full bg-amber-200 text-white cursor-not-allowed font-bold text-lg py-4 rounded-xl shadow-md flex items-center justify-center gap-2 transition-all";
+                finishBtnTip.classList.remove('hidden');
+            }
+        }
+
+        // [5단계] 시 최종 출력 완료
+        function finishPoem() {
+            const title = document.getElementById('poem-title').value.trim();
+            const author = document.getElementById('poem-author').value.trim();
+            const finalDisplay = document.getElementById('final-poem-display');
+
+            // HTML 시 본문 생성
+            let poemBodyHtml = `
+                <h1 class="text-3xl font-bold text-slate-800 mb-2 tracking-wide">${title}</h1>
+                <p class="text-lg text-slate-500 mb-8 font-medium">지은이: ${author}</p>
+                <div class="space-y-4 text-2xl text-slate-700 leading-relaxed font-poem">
+            `;
+
+            state.collectedSensorySentences.forEach(line => {
+                if (line.text.trim() === '') {
+                    // 빈 행일 경우 간격을 벌려 연을 구분함
+                    poemBodyHtml += `<div class="h-6"></div>`;
+                } else {
+                    poemBodyHtml += `<p class="hover:text-amber-500 transition-all">${line.text}</p>`;
+                }
+            });
+
+            poemBodyHtml += `</div>`;
+            finalDisplay.innerHTML = poemBodyHtml;
+
+            goToStep(5);
+        }
+
+        // 패들렛 등에 붙여넣기 할 수 있게 가독성 좋게 복사 기능 구현
+        function copyPoemForPadlet() {
+            const title = document.getElementById('poem-title').value.trim();
+            const author = document.getElementById('poem-author').value.trim();
+            
+            // 패들렛 복사 문구에서 "멋진 감각시 한 편을 소개합니다"를 제외하고 제목부터 시작하도록 수정
+            let clipboardText = `제목: [ ${title} ]\n`;
+            clipboardText += `지은이: [ ${author} ]\n\n`;
+            clipboardText += `-----------------------------\n\n`;
+
+            state.collectedSensorySentences.forEach(line => {
+                if (line.text.trim() === '') {
+                    clipboardText += `\n`;
+                } else {
+                    clipboardText += `${line.text}\n`;
+                }
+            });
+
+            clipboardText += `\n-----------------------------\n📝 모두 시인 창작소에서 썼어요!`;
+
+            // 복사 실행
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = clipboardText;
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempTextarea);
+
+            // 토스트 알림 표시
+            const toast = document.getElementById('toast');
+            toast.classList.remove('opacity-0');
+            toast.classList.add('opacity-100');
+            
+            setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
